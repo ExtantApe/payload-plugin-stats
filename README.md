@@ -44,6 +44,17 @@ Limits, stated plainly:
 - The check covers one report. **Someone who saves reports over time can see single changes.** The total moves by one when one account is added or removed. A row, a band or a new-account count that is showing moves by one the same way. A table that was showing and is now hidden, or the other way round, says a count in it crossed the minimum. New-account counts use whole UTC days that have ended, so they change once a day.
 - A report on a site with many small groups will be mostly hidden. Roll-ups do not rescue a field with a small row. Lowering `minimum` shows more, and it cannot go below 2.
 
+## On its own, and with others
+
+**On its own:** Stats needs only Payload and your `access` function. It counts fields on your users collection and adds one endpoint, an admin view and a dashboard card. It doesn't depend on any other plugin.
+
+**Needs:** Payload `^3.80.0`, `@payloadcms/next` `^3.80.0`, `@payloadcms/ui` `^3.80.0` and React `^19.0.0` as peer dependencies. No other EXTANT APE plugin is required.
+
+**Works with:**
+- **Roles** and Payload's multi-tenant plugin: it can count `tenants.roles`, the layout Roles uses by default, as the Install example does.
+
+**Color Theory:** no direct link. The report uses Payload's `--theme-elevation-*` colors, so it follows Color Theory's admin colors when its `applyToAdmin` option is on.
+
 ## Install
 
 ```
