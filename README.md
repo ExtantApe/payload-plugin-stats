@@ -181,6 +181,10 @@ npm test
 
 The tests start their own MongoDB in a throwaway Docker container on a free local port, keep its data in memory, and remove that container when the run ends, including when the run is stopped with Ctrl-C or killed. Set `STATS_TEST_MONGO_URL` to use a MongoDB you already have; the tests drop the database named in that URL, and a second one with `-late` added to its name.
 
+**Works with:**
+
+Stats stands on its own and needs no other plugin.
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 EXTANT APE.
