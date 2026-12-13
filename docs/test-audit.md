@@ -2,6 +2,16 @@
 
 Kept by this repo's owning session, per `~/Code/CLAUDE.md`, "Test self-audits". Newest first.
 
+## 2026-12-13: 14-day check
+
+Nothing in `src/` or `test/` changed since the last entry. The changes were the release and merge-bot workflows, `RELEASING.md`, and a README section on what Stats needs and works with. Checked those claims:
+
+- **Doesn't depend on another plugin:** no import of another `@extantape` package in `src/` or `package.json`. Peer dependencies are Payload, `@payloadcms/next`, `@payloadcms/ui` and React, as the README says.
+- **Can count `tenants.roles`:** `test/stats.test.ts` counts a many-value `roles` field inside a `tenants` array, with a user in two tenants counted once. `test/config.test.ts` resolves `tenants.roles`, including a `roles` field inside a row.
+- **Follows Color Theory's admin colors:** the report uses Payload's `--theme-elevation-*` variables with fallbacks (`src/admin/Report.tsx`). It's a styling claim with no logic, so there's no test for it.
+
+Gaps added: none. Gaps skipped: the workflows. They're CI configuration, and they're checked when they run.
+
 ## 2026-11-25: after the fourth review
 
 - **Every surface uses what the second check resolved:** `test/stats.test.ts`, a real third Payload where a later plugin puts read access on a category collection's title field and switches `useAsTitle` to another field. The rows are labeled by the new title field, and the old titles are nowhere in the JSON, the view or the endpoint's text. `test/config.test.ts` with a stand-in: the title field and the related collection in the stored options are the final config's after `onInit`.
