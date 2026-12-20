@@ -55,6 +55,14 @@ Limits, stated plainly:
 
 **Color Theory:** no direct link. The report uses Payload's `--theme-elevation-*` colors, so it follows Color Theory's admin colors when its `applyToAdmin` option is on.
 
+## Works with
+
+**Needs:** Payload `^3.80.0`, `@payloadcms/next`, `@payloadcms/ui` and React 19 as peer dependencies. No other EXTANT APE plugin is required, and none is imported.
+
+**Works with:** any `select`, `radio` or `relationship` field on your users, so the plugin counts whatever roles, positions or account kinds your site already has, whichever plugin added them. A relationship field is counted when it points at a collection listed in `categories`.
+
+**Color Theory:** no link. The dashboard card and admin view use Payload's own admin styles.
+
 ## Install
 
 ```
